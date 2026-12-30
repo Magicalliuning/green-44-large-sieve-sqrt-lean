@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Large Sieve Bound for 1000 Primes Below sqrt(N) (Green Problem 44)"
+  description: >-
+    Unconditional pure-Mathlib Lean 4 formalization of Green44.green_44.variants.less_than_sqrt: sifting [1, N] by floor(p_i/2) residue classes for 1000 distinct primes p_0 < ... < p_999 < sqrt(N) leaves at most N/10 integers.
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N36", "11L07"]
+
+sources:
+  - title: "100 Open Problems, Problem 44 (Large Sieve case p_i < sqrt(N))"
+    authors:
+      - "Ben Green"
+    type: "article"
+    location: "people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.44"
+    relationship: "formalizes"
+    note: "Zero-calculus finite-sum large sieve combining discrete Parseval variance per prime with Cauchy-Schwarz duality, the Fejer kernel majorant on [1, N], Schur's test, and Real.mul_le_sin, establishing the sharper bound 100 * |remaining| <= N."
+  - title: "Formal Conjectures: FormalConjectures/GreensOpenProblems/44.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/44.lean"
+    type: "formalization"
+    location: "FormalConjectures/GreensOpenProblems/44.lean"
+    relationship: "background"
+    license: "Apache-2.0"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalizes the full unconditional statement of Green44.green_44.variants.less_than_sqrt using only Mathlib and standard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-4-neon-xhigh"]
+      framework: "Antigravity"
+      tool_setup: "Lean 4.35.0, Mathlib, lake comparator with NanoDa and con-ron"
+      cost:
+        wall_time: "under 30 minutes"
+        spend_usd: "not tracked"
+      notes: "Zero-calculus finite-sum large sieve combining discrete Parseval variance per prime with Cauchy-Schwarz duality, the Fejer kernel majorant on [1, N], Schur's test, and Real.mul_le_sin, establishing the sharper bound 100 * |remaining| <= N."
+
+verification:
+  lean_version: "4.35.0"
+  toolchain: "leanprover/lean4:v4.35.0"
+  mathlib_rev: "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  build_command: "lake build"
+  comparator_config: "comparator.json"
+  external_kernels:
+    - "nanoda_bin"
+    - "con-ron"
+
+targets:
+  - name: "Green44.green_44.variants.less_than_sqrt"
+    source_file: "FormalConjectures/GreensOpenProblems/44.lean"
+    challenge_file: "Challenge.lean"
+    solution_file: "Solution.lean"
+    status: "proved"
